@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <title>YouPass Transcript</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>📝 YouPass Transcript</h1>
+      <div id="pageStatus" class="status"></div>
+    </header>
+
+    <!-- Extract bar -->
+    <div id="extractBar" class="extract-bar">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+        <label style="font-size:12px;font-weight:600;white-space:nowrap;">Delay (ms):</label>
+        <input type="number" id="extractDelay" value="3000" min="500" max="10000" step="500"
+          style="width:80px;padding:4px 8px;border:1px solid #dee2e6;border-radius:6px;font-size:12px;">
+      </div>
+      <button id="btnExtract" class="btn btn-primary" disabled>🔍 Extract Transcript</button>
+      <div id="progressBar" class="progress" style="display:none;">
+        <div class="progress-fill" id="progressFill"></div>
+        <span class="progress-text" id="progressText">0%</span>
+      </div>
+    </div>
+
+    <!-- Transcript list -->
+    <div id="transcriptSection" style="display:none;">
+      <div class="toolbar">
+        <button id="btnSelectAll" class="btn btn-sm">Chọn tất cả</button>
+        <button id="btnDeselectAll" class="btn btn-sm">Bỏ chọn</button>
+        <span id="selectedCount">0 đã chọn</span>
+      </div>
+      <div id="transcriptList" class="transcript-list"></div>
+      <div class="export-bar">
+        <button id="btnExport" class="btn btn-export" disabled>📄 Xuất transcript (.txt)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
